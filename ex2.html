@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Styled Table with Links</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      color: #4CAF50;
+    }
+
+    table {
+      width: 80%;
+      margin: 20px auto;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+
+    tr:nth-child(odd) {
+      background-color: #e0f7fa;
+    }
+
+    td:first-child {
+      background-color: #ffcc80;
+      font-weight: bold;
+    }
+
+    td:last-child {
+      background-color: #d1c4e9;
+    }
+
+    a {
+      text-decoration: none;
+      color: white;
+      background-color: #4CAF50;
+      padding: 8px 12px;
+      border-radius: 5px;
+      display: inline-block;
+    }
+
+    a:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Styled Table with Links</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Description</th>
+        <th>Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Chocolate Cake</td>
+        <td>Rich and creamy chocolate delight</td>
+        <td>$15</td>
+      </tr>
+      <tr>
+        <td>Vanilla Cake</td>
+        <td>Classic vanilla flavor</td>
+        <td>$12</td>
+      </tr>
+      <tr>
+        <td>Red Velvet Cake</td>
+        <td>Soft and moist with cream cheese frosting
+<a href="https://www.example.com/red-velvet-cake" target="_blank"</a></</td>
+        <td>$18</td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+</html>

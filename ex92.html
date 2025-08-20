@@ -1,0 +1,42 @@
+<?php
+// Define a function to generate the header
+function displayHeader($title) {
+    echo "<!DOCTYPE html>
+    <html>
+    <head>
+        <title>$title</title>
+        <style>
+            body { font-family: Arial; background-color: #f0f0f0; padding: 20px; }
+            header, footer { background-color: #333; color: white; padding: 10px; text-align: center; }
+            main { background-color: white; padding: 20px; border-radius: 5px; }
+        </style>
+    </head>
+    <body>
+    <header>
+        <h1>$title</h1>
+    </header>
+    <main>";
+}
+
+// Function to generate the main content
+function displayContent() {
+    echo "<h2>Welcome to My Webpage</h2>
+    <p>This content is generated using a PHP function.</p>
+    <p>The date today is: " . date('l, F j, Y') . "</p>";
+}
+
+// Function to display footer
+function displayFooter() {
+    echo "</main>
+    <footer>
+        <p>&copy; " . date("Y") . " My Website. All rights reserved.</p>
+    </footer>
+    </body>
+    </html>";
+}
+
+// Call the functions to build the page
+displayHeader("My Dynamic PHP Page");
+displayContent();
+displayFooter();
+?>

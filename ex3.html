@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .form-container {
+            display: flex;
+            flex-direction: column;
+            max-width: 400px;
+            margin: auto;
+        }
+        label {
+            font-size: 1rem;
+            margin: 10px 0;
+        }
+        input {
+            padding: 8px;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>Sample Form</h1>
+    <div class="form-container">
+        <form>
+            <div>
+                <label for="sno">S.No</label>
+                <input type="text" id="sno" name="sno" value="1" readonly>
+            </div>
+            <div>
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" value="John">
+            </div>
+            <div>
+                <label for="age">Age</label>
+                <input type="text" id="age" name="age" value="25">
+            </div>
+            <div>
+                <label for="city">City</label>
+                <input type="text" id="city" name="city" value="New York">
+            </div>
+        <div class="form-group">
+            <label for="comments">Additional Comments:</label>
+            <textarea id="comments" name="comments" rows="4"></textarea>
+        </div>
+        <div class="form-group">
+            <label>Interests:</label><br>
+            <input type="checkbox" name="interests" value="sports"> Sports
+            <input type="checkbox" name="interests" value="music"> Music
+            <input type="checkbox" name="interests" value="travel"> Travel
+        </div>
+
+
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</body>
+</html>

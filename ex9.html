@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My PHP Webpage</title>
+</head>
+<body>
+    <h1>Welcome to My PHP Webpage</h1>
+
+        <hr>
+
+    <h2>Simple Calculator</h2>
+    <form method="post" action="">
+        Enter First Number: <input type="number" name="num1" required><br><br>
+        Enter Second Number: <input type="number" name="num2" required><br><br>
+        <select name="operation">
+            <option value="add">Addition (+)</option>
+            <option value="subtract">Subtraction (-)</option>
+            <option value="multiply">Multiplication (×)</option>
+            <option value="divide">Division (÷)</option>
+        </select><br><br>
+        <input type="submit" name="calculate" value="Calculate">
+    </form>
+
+    <?php
+    if (isset($_POST['calculate'])) {
+        $num1 = (float)$_POST['num1'];
+        $num2 = (float)$_POST['num2'];
+        $op = $_POST['operation'];
+        $result = "";
+
+        switch ($op) {
+            case 'add':
+                $result = $num1 + $num2;
+                $symbol = '+';
+                break;
+            case 'subtract':
+                $result = $num1 - $num2;
+                $symbol = '-';
+                break;
+            case 'multiply':
+                $result = $num1 * $num2;
+                $symbol = '×';
+                break;
+            case 'divide':
+                if ($num2 == 0) {
+                    $result = "Cannot divide by zero";
+                    $symbol = '÷';
+                } else {
+                    $result = $num1 / $num2;
+                    $symbol = '÷';
+                }
+                break;
+        }
+
+        
+    }
+    ?>
+
+</body>
+</html>

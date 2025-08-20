@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Document Object Example</title>
+    <style>
+        #mainHeading {
+            color: blue;
+        }
+        .message {
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<h1 id="mainHeading">Welcome!</h1>
+<p class="message">This is a demo using the document object.</p>
+
+<button onclick="updatePage()">Click Me</button>
+
+<script>
+    function updatePage() {
+        
+        let heading = document.getElementById("mainHeading");
+        heading.innerHTML = "You clicked the button!";
+
+        let message = document.querySelector(".message");
+        message.style.color = "green";
+
+
+    let newPara = document.createElement("p");
+        newPara.innerHTML = "This paragraph was added using JavaScript.";
+
+        
+ 4. appendChild - Add the new paragraph to the body
+        document.body.appendChild(newPara);
+
+        
+
+        document.title = "Page Updated";
+
+
+console.log("Current URL is: " + document.URL);
+    }
+</script>
+
+</body>
+</html>

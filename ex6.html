@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Validation Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 40%;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+        }
+        h2 {
+            text-align: center;
+            color: #007bff;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+        .radio-group, .checkbox-group {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Registration Form</h2>
+        <form id="registrationForm">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name">
+            <span id="nameError" class="error"></span>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email">
+            <span id="emailError" class="error"></span>
+
+            <label for="phone">Phone Number:</label>
+            <input type="text" id="phone" name="phone">     
+            <span id="phoneError" class="error"></span>
+
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age">
+            <span id="ageError" class="error"></span>
+
+            <label>Gender:</label>
+            <div class="radio-group">
+                <input type="radio" name="gender" value="Male"> Male
+                <input type="radio" name="gender" value="Female"> Female
+            </div>
+            <span id="genderError" class="error"></span>
+
+            <label for="country">Country:</label>
+            <select id="country" name="country">
+                <option value="">Select Country</option>
+                <option value="India">India</option>
+                <option value="USA">USA</option>
+                <option value="UK">UK</option>
+                <option value="Canada">Canada</option>
+            </select>
+            <span id="countryError" class="error"></span>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password">
+            <span id="passwordError" class="error"></span>
+
+            <label for="confirmPassword">Confirm Password:</label>
+            <input type="password" id="confirmPassword" name="confirmPassword">
+            <span id="confirmPasswordError" class="error"></span>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="terms" name="terms"> I accept the terms and conditions
+            </div>
+            <span id="termsError" class="error"></span>
+
+            <button type="submit">Register</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("registrationForm").addEventListener("submit", function (event) {
+            event.preventDefault();
+            let valid = true;
+
+            // Name Validation
+            let name = document.getElementById("name").value;
+            let namePattern = /^[A-Za-z ]+$/;
+            if (name.trim() === "" || !name.match(namePattern)) {
+                document.getElementById("nameError").textContent = "Enter a valid name (letters only).";
+                valid = false;
+            } else {
+                document.getElementById("nameError").textContent = "";
+            }
+
+            // Email Validation
+            let email = document.getElementById("email").value;
+            let emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (!email.match(emailPattern)) {
+                document.getElementById("emailError").textContent = "Enter a valid email.";
+                valid = false;
+            } else {
+                document.getElementById("emailError").textContent = "";
+            }
+
+            // Phone Number Validation
+            let phone = document.getElementById("phone").value;
+            let phonePattern = /^[0-9]{10}$/;
+            if (!phone.match(phonePattern)) {
+                document.getElementById("phoneError").textContent = "Enter a valid 10-digit phone number.";
+                valid = false;
+            } else {
+                document.getElementById("phoneError").textContent = "";
+            }
+
+            // Age Validation
+            let age = document.getElementById("age").value;
+            if (age === "" || age < 18) {
+                document.getElementById("ageError").textContent = "You must be at least 18 years old.";
+                valid = false;
+            } else {
+                document.getElementById("ageError").textContent = "";
+            }
+
+            // Gender Validation
+            let gender = document.querySelector('input[name="gender"]:checked');
+            if (!gender) {
+                document.getElementById("genderError").textContent = "Select your gender.";
+                valid = false;
+            } else {
+                document.getElementById("genderError").textContent = "";
+            }
+
+            // Country Validation
+            let country = document.getElementById("country").value;
+            if (country === "") {
+                document.getElementById("countryError").textContent = "Select a country.";
+                valid = false;
+            } else {
+                document.getElementById("countryError").textContent = "";
+            }
+
+            // Password Validation
+            let password = document.getElementById("password").value;
+            let passwordPattern = /^(?=.[A-Z])(?=.\d).{6,}$/;
+            if (!password.match(passwordPattern)) {
+                document.getElementById("passwordError").textContent = "Password must be at least 6 characters with one uppercase and one number.";
+                valid = false;
+            } else {
+                document.getElementById("passwordError").textContent = "";
+            }
+
+            // Confirm Password Validation
+            let confirmPassword = document.getElementById("confirmPassword").value;
+            if (confirmPassword !== password) {
+                document.getElementById("confirmPasswordError").textContent = "Passwords do not match.";
+                valid = false;
+            } else {
+                document.getElementById("confirmPasswordError").textContent = "";
+            }
+
+            // Terms & Conditions Validation
+            let terms = document.getElementById("terms").checked;
+            if (!terms) {
+                document.getElementById("termsError").textContent = "You must accept the terms.";
+                valid = false;
+            } else {
+                document.getElementById("termsError").textContent = "";
+            }
+
+            if (valid) {
+                alert("Form submitted successfully!");
+                this.submit();
+            }
+        });
+    </script>
+
+</body>
+</html>

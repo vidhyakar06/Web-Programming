@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Example with Document Object</title>
+    <style>
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>User Info Form</h2>
+
+<form id="userForm">
+    <label>Name: <input type="text" name="username" /></label><br><br>
+    <label>Email: <input type="email" name="email" /></label><br><br>
+    <button type="button" onclick="submitForm()">Submit</button>
+</form>
+
+<div class="result" id="resultBox"></div>
+
+<script>
+    function submitForm() {
+        let form = document.forms["userForm"]; 
+        let name = form["username"].value;
+        let email = form["email"].value;
+        let resultBox = document.getElementById("resultBox");
+        if (name === "" || email === "") {
+            resultBox.innerHTML = "Please fill out all fields.";
+            resultBox.style.color = "red";
+        } else {
+            resultBox.innerHTML = `Hello, ${name}! Your email is ${email}.`;
+            resultBox.style.color = "green";
+        }
+        let inputs = document.getElementsByTagName("input");
+        console.log("Number of input fields:", inputs.length);
+       let results = document.getElementsByClassName("result");
+        results[0].style.fontSize = "20px";
+        console.log("Body contains:", document.body.children.length, "elements");
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,119 @@
+   
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ticket Booking</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body Styling */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #8360c3, #2ebf91);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Booking Container */
+        .booking-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 500px;
+        }
+
+        /* Heading */
+        .booking-container h1 {
+            text-align: center;
+            color: #2ebf91;
+            margin-bottom: 25px;
+        }
+
+        /* Form Elements */
+        form label {
+            font-weight: bold;
+            margin-top: 15px;
+            display: block;
+            color: #333;
+        }
+
+        form input,
+        form select {
+            width: 100%;
+            padding: 10px 12px;
+            margin-top: 6px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            transition: border-color 0.3s;
+        }
+
+        form input:focus,
+        form select:focus {
+            border-color: #2ebf91;
+            outline: none;
+        }
+
+        /* Button */
+        button {
+            margin-top: 25px;
+            width: 100%;
+            padding: 14px;
+            background-color: #2ebf91;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #249b78;
+        }
+    </style>
+</head>
+<body>
+    <div class="booking-container">
+        <h1>Book Your Ticket</h1>
+        <form>
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname" name="fullname" placeholder="John Doe" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+
+            <label for="phone">Mobile Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="10-digit number" required pattern="[0-9]{10}">
+
+            <label for="event">Event / Destination</label>
+            <select id="event" name="event" required>
+                <option value="">-- Select --</option>
+                <option value="concert">Live Concert</option>
+                <option value="movie">Movie</option>
+                <option value="flight">Flight</option>
+                <option value="train">Train</option>
+            </select>
+
+            <label for="date">Select Date</label>
+            <input type="date" id="date" name="date" required>
+
+            <label for="tickets">Number of Tickets</label>
+            <input type="number" id="tickets" name="tickets" min="1" max="10" required>
+
+            <button type="submit">Confirm Booking</button>
+        </form>
+    </div>
+</body>
+</html>
